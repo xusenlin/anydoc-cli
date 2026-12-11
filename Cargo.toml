@@ -1,0 +1,21 @@
+[package]
+name = "anydoc-cli"
+version = "0.1.0"
+edition = "2024"
+description = "Standalone Rust CLI for converting Word, PowerPoint, Excel, OpenDocument, RTF, EPUB, CSV, and PDF to clean Markdown (powered by firecrawl/anydoc)"
+license = "MIT"
+repository = "https://github.com/xusenlin/anydoc-cli"
+
+[[bin]]
+name = "anydoc"
+path = "src/main.rs"
+
+[dependencies]
+anydoc = "0.2.5"
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+strip = true
+panic = "abort"
